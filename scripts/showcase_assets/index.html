@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RestoreGround-VLM · 视觉定位实验</title>
+  <link rel="stylesheet" href="./static/site.css">
+  <script src="./static/results-data.js" defer></script>
+  <script src="./static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="wordmark" href="#cases"><span class="mark" aria-hidden="true"></span>RestoreGround<span class="wordmark-suffix">VLM</span></a>
+      <nav aria-label="展示内容">
+        <a href="#cases" aria-current="page">样本对照</a><a href="#predictions">全部预测</a>
+        <a href="#metrics">实验指标</a><a href="#training">训练记录</a>
+      </nav>
+      <a class="report-link" href="./report.html" data-final>实验报告 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <header class="intro">
+      <div><p class="context" id="dataset"></p><h1>图像复原与视觉定位</h1>
+      <p class="lead">同一张照片、同一句指代表达，比较图像退化与复原如何改变模型给出的目标框。</p></div>
+      <dl class="overview" id="overview"></dl>
+    </header>
+    <p id="problem" role="alert" hidden></p>
+    <noscript>请在浏览器中启用 JavaScript 以查看样本。原始预测与完整实验报告也保存在本文件夹内。</noscript>
+    <section id="cases" class="section-panel" aria-labelledby="cases-heading">
+      <div class="section-head"><h2 id="cases-heading">代表样本</h2>
+        <div class="case-picker"><button id="prev-case" aria-label="上一个样本">‹</button>
+          <select id="case-select" aria-label="选择代表样本"></select><button id="next-case" aria-label="下一个样本">›</button></div>
+      </div>
+      <article class="case-panel">
+        <div class="case-caption"><div><p class="context" id="case-meta"></p><h3 id="expression" lang="en"></h3></div>
+          <p id="case-reason"></p></div>
+        <div class="workbench">
+          <label class="control expression-picker" id="expression-picker" hidden>同图表达<select id="photo-expression"></select></label>
+          <div class="control"><label for="arm">模型</label><select id="arm"></select></div>
+          <div class="control"><label for="degradation">退化类型</label><select id="degradation"></select></div>
+          <div class="control"><label for="policy">解析口径</label><select id="policy"><option value="strict">严格 JSON · 主结果</option><option value="fence">仅去外围栏 · 诊断</option></select></div>
+          <div class="toggles">
+            <label><input id="gt-toggle" type="checkbox" checked><span class="swatch gt"></span>GT 框</label>
+            <label><input id="pred-toggle" type="checkbox" checked><span class="swatch pred"></span>预测框</label>
+          </div>
+        </div>
+        <div class="image-grid" id="image-grid"></div>
+        <div class="raw" id="case-raw"></div>
+      </article>
+    </section>
+    <section id="predictions" class="section-panel" aria-labelledby="pred-heading" hidden>
+      <div class="section-head"><h2 id="pred-heading">全部预测</h2><span class="muted" id="pred-total"></span></div>
+      <div class="paper">
+        <div class="filters">
+          <label class="control search">搜索表达、样本或照片 ID<input type="search" id="search" placeholder="输入英文表达或 ID"></label>
+          <label class="control">模型<select id="filter-arm"></select></label>
+          <label class="control">实验<select id="filter-exp"></select></label>
+          <label class="control">图像输入<select id="filter-view"></select></label>
+          <label class="control">主结果状态<select id="filter-status"></select></label>
+        </div>
+        <div class="scroll"><table><thead><tr><th>样本 / 表达</th><th>模型</th><th>实验 / 输入</th><th>状态</th><th>IoU</th><th>时延</th></tr></thead><tbody id="pred-body"></tbody></table></div>
+        <div class="pager"><span id="page-count" aria-live="polite"></span><span><button id="prev-page">上一页</button> <button id="next-page">下一页</button></span></div>
+      </div>
+      <div class="raw standalone" id="prediction-raw" hidden></div>
+    </section>
+    <section id="metrics" class="section-panel" aria-labelledby="metrics-heading" hidden>
+      <div class="section-head"><h2 id="metrics-heading">实验指标</h2><a href="./metrics/per_prediction.csv" data-final>逐条指标 CSV ↗</a></div>
+      <div id="metric-content"></div>
+    </section>
+    <section id="training" class="section-panel" aria-labelledby="training-heading" hidden>
+      <div class="section-head"><h2 id="training-heading">训练记录</h2><a href="./metrics/training_loss.csv" data-final>逐步损失 CSV ↗</a></div>
+      <div id="training-content"></div>
+    </section>
+    <footer><span>RestoreGround-VLM</span><span id="revision"></span></footer>
+  </main>
+  <dialog id="zoom" aria-labelledby="zoom-title"><div class="modal-head"><h2 id="zoom-title">查看图像</h2>
+    <button id="close-zoom">关闭</button></div><div id="zoom-body"></div></dialog>
+</body>
+</html>

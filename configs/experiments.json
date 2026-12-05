@@ -1,0 +1,11 @@
+{
+  "E1": ["base", ["clean"]],
+  "E2": ["base", ["gaussian", "motion", "downsample", "jpeg"]],
+  "E3": ["base", ["nlm"]],
+  "E4": ["base", ["bicubic"]],
+  "E5": ["clean", ["clean"]],
+  "E6": ["clean", ["gaussian", "motion", "downsample", "jpeg"]],
+  "E7": ["mixed", ["clean"]],
+  "E8": ["mixed", ["gaussian", "motion", "downsample", "jpeg"]],
+  "E9": ["mixed", ["nlm", "bicubic"]]
+}

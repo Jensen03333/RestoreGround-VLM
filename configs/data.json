@@ -1,0 +1,13 @@
+{
+  "repository": "jxu124/refcocog",
+  "revision": "55319436ad54b9480cefda6b9d64397de92456dd",
+  "seed": 42,
+  "image_license_ids": [4],
+  "max_expressions_per_image": 8,
+  "targets": {"train": 1500, "val": 300, "test": 300},
+  "shards": {
+    "train": ["train-00000-of-00001-4fe3e6340cfb69ed.parquet", "6ab9631fb9353e94f440832f272ab15bae5726b62168e930a922aa687ed62b96"],
+    "val": ["validation-00000-of-00001-15168dfe7b5961e5.parquet", "7bdf9673f6e056d0261d549cef05b58476b23cff0cc8608c6acbb990283039ef"],
+    "test": ["test-00000-of-00001-2316f36b19cd7f72.parquet", "215148d42089524ac6225f6ce3aa1d18dca16c3e2abb845ca6e070675bc90c5e"]
+  }
+}
